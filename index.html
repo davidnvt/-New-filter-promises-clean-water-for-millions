@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Clean Water Filter | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .flow-input {
+            display: inline-block;
+            width: 140px;
+            padding: 6px 10px;
+            margin: 0 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            background: #fff;
+            transition: 0.1s;
+        }
+        .flow-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px #e0f0ea;
+        }
+        .flow-question {
+            background: #f9fbfe;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #eef2f8;
+        }
+        .flow-question p {
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+        }
+        .tf-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .tf-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .flow-explanation {
+            margin-top: 12px;
+        }
+        strong.bold-highlight {
+            font-weight: 700;
+            color: #1c5a4a;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            .flow-input { width: 110px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-tint"></i> New filter promises clean water for millions<br><span style="font-size:0.85rem; font-style:italic;">An ingenious invention is set to bring clean water to developing countries</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> IELTS Practice Test</span>
+            </div>
+        </div>
+        <p>A handful of clay, yesterday's coffee grounds and some cow manure are the ingredients that could bring clean, safe drinking water to many developing countries. The simple new technology, developed by Australian National University (ANU) materials scientist and potter Tony Flynn, allows water filters to be made from commonly available materials and fired (or baked) using cow manure as the source of heat, without the need for a kiln (an oven for baking or drying pottery). The filters have been tested and shown to remove common pathogens (disease-producing organisms) including E-coli.</p>
+        <p>The invention was born out of a project involving the Manatuto community in East Timor. A charity operating there wanted to help set up a small industrial site manufacturing water filters, but initial research found the local clay to be too fine -- a problem solved by the addition of organic material. While the problems of producing a working ceramic filter in East Timor were overcome, the solution was kiln-based and particular to that community's materials and couldn't be applied elsewhere. Flynn's technique for manure firing, with no requirement for a kiln, has made this zero‑technology approach available anywhere it is needed.</p>
+        <p>Other <strong class="bold-highlight">commercial</strong> clay filters do exist, but, even if available, with prices starting at US$5 each, they are often outside the budgets of most people in the developing world. Unlike other water filtering devices, Flynn's filters are <strong class="bold-highlight">inexpensive</strong> and simple to produce. Take a handful of clay, mix it with a handful of organic material such as used tea leaves, coffee grounds or rice hulls, add water in a <strong class="bold-highlight">sufficient</strong> quantity to make a stiff mixture and form a <strong class="bold-highlight">cylindrical</strong> pot that has one end closed, then dry it in the sun. According to Flynn, used coffee grounds have given the best results <strong class="bold-highlight">to date</strong>. The walls of the filter can be measured using the width of an adult finger as the <strong class="bold-highlight">standard</strong>. Next, surround the pots with straw, put them in a mound of cow manure, light the straw and then top up the burning manure as required. The filters are finished in 45 to 60 minutes.</p>
+        <p>The properties of cow manure are <strong class="bold-highlight">vital</strong>, as the fuel can reach a temperature of 700 degrees in half an hour, and will be up to 950 degrees after another 20 to 30 minutes. The manure makes a good fuel because it is very high in organic material that burns <strong class="bold-highlight">readily</strong> and quickly. The manure has to be dry and is best used exactly as found in the field; there is no need to break it up or process it any further. <strong class="bold-highlight">In contrast</strong>, a potter's kiln is an expensive item and can take up to four or five hours to get up to 800 degrees. It needs expensive <strong class="bold-highlight">scarce</strong> fuel, such as gas or wood to heat it, and experience to use it. With no technology, no <strong class="bold-highlight">insulation</strong> and nothing other than a pile of cow manure and a match, none of these requirements apply.</p>
+        <p>It is also helpful that, like clay and organic material, cow manure is freely available across the developing world. A cow is a natural fuel factory. Manure is a mixture of vegetable materials of different sizes, and cow manure as a fuel is the same wherever it is found.</p>
+        <p>Just as using manure as a fuel for domestic use is not a new idea, the fact that liquid can pass through clay objects is something that potters have always known, and clay's porous nature is something that, as a former ceramics lecturer in the ANU School of Art, Flynn is well aware of. The difference is that, rather than viewing the porous nature of the material as a problem - after all, not many people want a pot that won't hold water - his filters capitalize on this property.</p>
+        <p>The filtration process is simple, but effective. The basic principle is that there are passages through the filter that are wide enough for water droplets to pass through, but too narrow for pathogens. Tests with the deadly E-coli bacterium have seen the filters remove 96.4 to 99.8 per cent of the pathogen - well within safe levels. The thickness of the clay container needs to be the same thickness as an adult finger for the process to be effective. If this is the case, using only one filter, a liter of water can be obtained in two hours.</p>
+        <p>The use of organic material, which burns away leaving cavities after firing, helps produce the structure in which pathogens will become trapped. It overcomes the potential problems of finer clays that may not let water through and also means that cracks are soon halted. And like clay and cow manure, organic material is universally available in the developing communities that need most assistance, as tea, coffee and rice are grown in these areas.</p>
+        <p>With all the components being widely available, Flynn says there is no reason the technology couldn't be applied throughout the developing world. He has no plans to exploit his idea financially by registering ownership through a patent. If he did, any commercial copying would legally entitle him to a share in any profits made. Without a patent, there will be no illegality in it being adopted in any community that needs it. "Everyone has a right to clean water, and these filters have the potential to enable anyone in the world to drink water safely," says Flynn.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 14–19 Flow-chart completion (text inputs) -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 14–19</div>
+                <div class="instruction-text">
+                    Complete the flow-chart below.<br>
+                    Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.
+                </div>
+                <div class="flow-question">
+                    <p><strong>Step-by-step guide to making Flynn's water filters</strong></p>
+                    <p>Make the mixture for the filter from organic material (e.g. tea, coffee, rice), 
+                       <input type="text" id="input14" class="flow-input" placeholder="14"> and 
+                       <input type="text" id="input15" class="flow-input" placeholder="15">.</p>
+                    <p>Shape into pots and place them in a fire made from 
+                       <input type="text" id="input16" class="flow-input" placeholder="16"> and 
+                       <input type="text" id="input17" class="flow-input" placeholder="17">.</p>
+                    <p>Fuel the fire to reach a maximum heat of 
+                       <input type="text" id="input18" class="flow-input" placeholder="18">.</p>
+                    <p>Remove the filters from the fire.<br>
+                       Bake the filters in the fire for a maximum period of 
+                       <input type="text" id="input19" class="flow-input" placeholder="19">.</p>
+                </div>
+                <div id="exp-flow" class="explanation-box"></div>
+            </div>
+
+            <!-- Questions 20–23 TRUE / FALSE / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 20–23</div>
+                <div class="instruction-text">
+                    Do the following statements agree with the information? Write<br>
+                    <strong>TRUE</strong> – if the statement agrees with the information<br>
+                    <strong>FALSE</strong> – if the statement contradicts the information<br>
+                    <strong>NOT GIVEN</strong> – if there is no information on this
+                </div>
+                <div id="tf-questions">
+                    <div class="question-block">
+                        <div class="question-text"><strong>20.</strong> The clay in the Manatuto project was initially unsuitable for the project's purpose.</div>
+                        <div class="tf-radio-group" data-q="20">
+                            <label><input type="radio" name="q20" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q20" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q20" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-20" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>21.</strong> Coffee grounds produce filters that are twice as efficient as those using other organic materials.</div>
+                        <div class="tf-radio-group" data-q="21">
+                            <label><input type="radio" name="q21" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q21" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q21" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-21" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>22.</strong> It takes half an hour for a cow-manure fire to reach 950 degrees.</div>
+                        <div class="tf-radio-group" data-q="22">
+                            <label><input type="radio" name="q22" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q22" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q22" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-22" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>23.</strong> E-coli is the most difficult bacterium to remove from water by filtration.</div>
+                        <div class="tf-radio-group" data-q="23">
+                            <label><input type="radio" name="q23" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q23" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q23" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-23" class="explanation-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions 24–26 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 24–26</div>
+                <div class="instruction-text">Choose the correct letter, <strong>A, B, C or D</strong>.</div>
+                <div class="question-block" id="q24-block">
+                    <div class="question-text"><strong>24.</strong> The Manatuto project aimed to set up a</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q24" value="A"> A. charitable trust</label>
+                        <label><input type="radio" name="q24" value="B"> B. filtration experiment</label>
+                        <label><input type="radio" name="q24" value="C"> C. water filter factory</label>
+                        <label><input type="radio" name="q24" value="D"> D. community kiln</label>
+                    </div>
+                    <div id="exp-24" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q25-block">
+                    <div class="question-text"><strong>25.</strong> To be effective, the Flynn filters must</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q25" value="A"> A. remove all dangerous pathogens</label>
+                        <label><input type="radio" name="q25" value="B"> B. be a particular thickness</label>
+                        <label><input type="radio" name="q25" value="C"> C. filter water as quickly as possible</label>
+                        <label><input type="radio" name="q25" value="D"> D. be made from 100 per cent clay</label>
+                    </div>
+                    <div id="exp-25" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q26-block">
+                    <div class="question-text"><strong>26.</strong> Flynn does not intend to patent his filter because he</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q26" value="A"> A. wants it to be freely available</label>
+                        <label><input type="radio" name="q26" value="B"> B. has produced a very simple design</label>
+                        <label><input type="radio" name="q26" value="C"> C. cannot make a profit in poor countries</label>
+                        <label><input type="radio" name="q26" value="D"> D. has already given the idea to a charity</label>
+                    </div>
+                    <div id="exp-26" class="explanation-box"></div>
+                </div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (13 questions total)
+    const CORRECT = {
+        q14: "clay", q15: "water", q16: "straw", q17: "cow manure", q18: "950 degrees", q19: "60 minutes",
+        q20: "TRUE", q21: "NOT GIVEN", q22: "FALSE", q23: "NOT GIVEN",
+        q24: "C", q25: "B", q26: "A"
+    };
+    let submitted = false;
+
+    // Normalize user input for flow answers (trim, lower case, but preserve numbers)
+    function normalizeAnswer(ans) {
+        if(!ans) return "";
+        let s = ans.trim().toLowerCase();
+        // handle variations: "950 degrees" vs "950°C" but passage says "950 degrees"
+        if(s === "950 degrees" || s === "950°c" || s === "950c" || s === "950") return "950 degrees";
+        if(s === "60 minutes" || s === "60 mins" || s === "60min" || s === "60") return "60 minutes";
+        if(s === "cow manure" || s === "cowmanure") return "cow manure";
+        return s;
+    }
+
+    function getFlowAnswer(qid) {
+        let val = document.getElementById(`input${qid}`).value;
+        return normalizeAnswer(val);
+    }
+
+    function getRadioValue(name) {
+        const r = document.querySelector(`input[name="${name}"]:checked`);
+        return r ? r.value : "";
+    }
+
+    function getExplanation(qNum, userAns, correctAns, type) {
+        const explanations = {
+            14: "From paragraph 3: 'Take a handful of clay, mix it with a handful of organic material ... add water' → the two missing ingredients are clay and water.",
+            15: "The same sentence: 'add water in a sufficient quantity' → answer: water.",
+            16: "Paragraph 3: 'surround the pots with straw, put them in a mound of cow manure' → fire made from straw and cow manure.",
+            17: "The second component for the fire: cow manure.",
+            18: "Paragraph 4: 'will be up to 950 degrees' → maximum heat: 950 degrees.",
+            19: "Paragraph 3: 'The filters are finished in 45 to 60 minutes' → maximum period: 60 minutes.",
+            20: "Paragraph 2: 'initial research found the local clay to be too fine' → unsuitable → TRUE.",
+            21: "Only says coffee grounds 'have given the best results', but no comparison of 'twice as efficient' → NOT GIVEN.",
+            22: "Paragraph 4: reaches 700 degrees in half an hour, then up to 950 after another 20-30 minutes (total 50-60 min) → FALSE.",
+            23: "No comparison with other bacteria; only E-coli is mentioned as test case → NOT GIVEN.",
+            24: "Paragraph 2: 'help set up a small industrial site manufacturing water filters' = water filter factory → C.",
+            25: "Paragraph 7: 'thickness of the clay container needs to be the same thickness as an adult finger' → particular thickness → B.",
+            26: "Last paragraph: 'no plans to exploit his idea financially ... Everyone has a right to clean water' → wants it freely available → A."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "") ? "(not answered)" : userAns;
+        return `<strong>${status}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if(submitted) return;
+        let totalScore = 0;
+
+        // Flow answers 14-19
+        let flowResults = [];
+        for(let i=14; i<=19; i++) {
+            const correct = CORRECT[`q${i}`];
+            const user = getFlowAnswer(i);
+            const isCorrect = (user === correct);
+            if(isCorrect) totalScore++;
+            flowResults.push({num: i, user: user, correct: correct, ok: isCorrect});
+        }
+        // Build flow explanation HTML
+        let flowHtml = `<strong>📝 Questions 14–19 results</strong><br>`;
+        flowResults.forEach(r => {
+            flowHtml += `<p><strong>${r.num}.</strong> Your: "${r.user || 'empty'}" → ${r.ok ? '✓ Correct' : '✗ Wrong (correct: '+r.correct+')'}</p>`;
+        });
+        flowHtml += `<div style="margin-top:8px;">💡 <strong>Explanations:</strong><br>
+        14: clay (paragraph 3: 'handful of clay')<br>
+        15: water (paragraph 3: 'add water')<br>
+        16: straw (paragraph 3: 'surround the pots with straw')<br>
+        17: cow manure (paragraph 3: 'put them in a mound of cow manure')<br>
+        18: 950 degrees (paragraph 4: 'up to 950 degrees')<br>
+        19: 60 minutes (paragraph 3: 'finished in 45 to 60 minutes' – maximum 60)</div>`;
+        const expFlow = document.getElementById("exp-flow");
+        expFlow.innerHTML = flowHtml;
+        expFlow.classList.add("show");
+
+        // TRUE/FALSE 20-23
+        for(let i=20; i<=23; i++) {
+            const correct = CORRECT[`q${i}`];
+            const user = getRadioValue(`q${i}`);
+            if(user === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if(expDiv) {
+                expDiv.innerHTML = getExplanation(i, user, correct, "tf");
+                expDiv.classList.add("show");
+            }
+        }
+        // Multiple choice 24-26
+        for(let i=24; i<=26; i++) {
+            const correct = CORRECT[`q${i}`];
+            const user = getRadioValue(`q${i}`);
+            if(user === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if(expDiv) {
+                expDiv.innerHTML = getExplanation(i, user, correct, "mc");
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+        // disable all interactive elements
+        document.querySelectorAll('input[type="radio"], input.flow-input, .btn-submit, .reset-quiz').forEach(el => { if(el.id !== "resetQuizBtn") el.disabled = true; });
+        // keep reset button enabled, but we will handle reset separately
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // clear flow inputs
+        for(let i=14; i<=19; i++) {
+            document.getElementById(`input${i}`).value = "";
+            document.getElementById(`input${i}`).disabled = false;
+        }
+        // clear radio groups 20-23
+        for(let i=20; i<=23; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if(exp) exp.classList.remove("show");
+        }
+        // clear radio 24-26
+        for(let i=24; i<=26; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if(exp) exp.classList.remove("show");
+        }
+        document.getElementById("exp-flow").classList.remove("show");
+        // enable all inputs again
+        document.querySelectorAll('input[type="radio"], input.flow-input, .btn-submit').forEach(el => el.disabled = false);
+        document.getElementById("scoreDisplay").innerText = "0 / 13";
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+        document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+    });
+</script>
+</body>
+</html>
